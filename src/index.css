@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* Automatic Times New Roman for English / ASCII characters & numbers */
+@font-face {
+  font-family: 'TimesRomanAuto';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Nimbus Roman');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007F, U+00A0-00FF, U+2013-201D;
+}
+
+@font-face {
+  font-family: 'TimesRomanAuto';
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Nimbus Roman Bold');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007F, U+00A0-00FF, U+2013-201D;
+}
+
+/* Official Bangladesh Govt Nikosh Font scoped strictly to Bengali Unicode so English always uses Times New Roman */
+@font-face {
+  font-family: 'Nikosh';
+  src: local('Nikosh'), local('NikoshBAN'), url('/fonts/Nikosh.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
+}
+
+@layer base {
+  :root {
+    --font-ui: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    --font-times-en: 'TimesRomanAuto', 'Times New Roman', 'Tinos', 'Liberation Serif', Times;
+    --font-nikosh: var(--font-times-en), 'Nikosh', 'Noto Serif Bengali', 'Noto Sans Bengali', serif;
+    --font-bengali: var(--font-times-en), 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+    --font-bengali-serif: var(--font-times-en), 'Noto Serif Bengali', 'Noto Sans Bengali', serif;
+    --font-hind: var(--font-times-en), 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    --font-mono-data: 'JetBrains Mono', monospace;
+  }
+
+  html, body {
+    font-family: var(--font-ui);
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-nikosh {
+  font-family: var(--font-nikosh);
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+.font-bengali-serif {
+  font-family: var(--font-bengali-serif);
+}
+
+.font-hind {
+  font-family: var(--font-hind);
+}
+
+.font-times-en {
+  font-family: var(--font-times-en), serif;
+}
+
+.font-editorial-serif {
+  font-family: 'Playfair Display', 'Tinos', Georgia, serif;
+}
+
+.font-jakarta {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.bg-dev-grid-dark {
+  background-color: #0b1e5b;
+  background-image:
+    radial-gradient(circle at 72% 38%, rgba(37, 99, 235, 0.28) 0%, rgba(11, 30, 91, 0) 58%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+.bg-dev-grid-light {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes floatAmbient {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatAmbientReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 14px, 0) scale(1.05);
+  }
+}
+
+.animate-ambient-slow {
+  animation: floatAmbient 11s ease-in-out infinite;
+}
+
+.animate-ambient-reverse {
+  animation: floatAmbientReverse 13s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-slow,
+  .animate-ambient-reverse {
+    animation: none;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars for workspace panels */
+.workspace-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.workspace-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.workspace-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+.workspace-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Exact A4 Print Styles */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 210mm;
+    min-height: 297mm;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    position: static !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .print-stage {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-sheet-wrapper {
+    transform: none !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-preview-root {
+    transform: none !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    box-shadow: none !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .selection-ring-active {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
